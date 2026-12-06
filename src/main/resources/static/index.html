@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+    <title>Messagerie instantanée</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+
+<body>
+<main class="app">
+
+    <section
+        id="authView"
+        class="auth-view"
+    >
+        <div class="auth-card">
+            <h1>Messagerie</h1>
+            <p class="subtitle">
+                Connectez-vous pour commencer une conversation.
+            </p>
+
+            <div
+                id="authFeedback"
+                class="feedback hidden"
+                role="alert"
+            ></div>
+
+            <form id="loginForm">
+                <h2>Connexion</h2>
+
+                <label for="loginUsername">
+                    Nom d’utilisateur
+                </label>
+                <input
+                    id="loginUsername"
+                    name="username"
+                    type="text"
+                    autocomplete="username"
+                    minlength="3"
+                    maxlength="50"
+                    required
+                >
+
+                <label for="loginPassword">
+                    Mot de passe
+                </label>
+                <input
+                    id="loginPassword"
+                    name="motDePasse"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">
+                    Se connecter
+                </button>
+            </form>
+
+            <hr>
+
+            <form id="registerForm">
+                <h2>Créer un compte</h2>
+
+                <label for="registerUsername">
+                    Nom d’utilisateur
+                </label>
+                <input
+                    id="registerUsername"
+                    name="username"
+                    type="text"
+                    autocomplete="username"
+                    minlength="3"
+                    maxlength="50"
+                    required
+                >
+
+                <label for="registerPassword">
+                    Mot de passe
+                </label>
+                <input
+                    id="registerPassword"
+                    name="motDePasse"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    maxlength="100"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="secondary-button"
+                >
+                    S’inscrire
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section
+        id="messagingView"
+        class="messaging-view hidden"
+    >
+        <aside
+            id="sidebar"
+            class="sidebar"
+        >
+            <header class="sidebar-header">
+                <div>
+                    <p class="small-label">
+                        Connecté en tant que
+                    </p>
+                    <strong id="currentUsername"></strong>
+                </div>
+
+                <button
+                    id="logoutButton"
+                    type="button"
+                    class="danger-button compact-button"
+                >
+                    Déconnexion
+                </button>
+            </header>
+
+            <div class="users-heading">
+                <h2>Utilisateurs</h2>
+                <button
+                    id="refreshUsersButton"
+                    type="button"
+                    class="icon-button"
+                    title="Actualiser"
+                    aria-label="Actualiser les utilisateurs"
+                >
+                    ↻
+                </button>
+            </div>
+
+            <div
+                id="usersFeedback"
+                class="feedback hidden"
+            ></div>
+
+            <ul
+                id="usersList"
+                class="users-list"
+            ></ul>
+        </aside>
+
+        <section class="conversation">
+            <header class="conversation-header">
+                <button
+                    id="backButton"
+                    type="button"
+                    class="back-button"
+                    aria-label="Retour aux utilisateurs"
+                >
+                    ←
+                </button>
+
+                <div>
+                    <h2 id="conversationUsername">
+                        Sélectionnez un utilisateur
+                    </h2>
+                    <p
+                        id="conversationPresence"
+                        class="presence-text"
+                    ></p>
+                </div>
+            </header>
+
+            <div
+                id="conversationFeedback"
+                class="feedback hidden"
+            ></div>
+
+            <div
+                id="messagesList"
+                class="messages-list"
+                aria-live="polite"
+            >
+                <p class="empty-state">
+                    Choisissez un interlocuteur pour afficher
+                    la conversation.
+                </p>
+            </div>
+
+            <form
+                id="messageForm"
+                class="message-form"
+            >
+                <textarea
+                    id="messageInput"
+                    maxlength="2000"
+                    rows="1"
+                    placeholder="Écrivez un message…"
+                    disabled
+                    required
+                ></textarea>
+
+                <button
+                    id="sendButton"
+                    type="submit"
+                    disabled
+                >
+                    Envoyer
+                </button>
+            </form>
+        </section>
+    </section>
+
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
